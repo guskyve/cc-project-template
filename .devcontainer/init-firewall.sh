@@ -63,13 +63,15 @@ while read -r cidr; do
     ipset add allowed-domains "$cidr"
 done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 
-# Resolve and add other allowed domains
+# Resolve and add other allowed domains (Google / Antigravity / npm / PyPI / VS Code)
 for domain in \
+    "antigravity.google" \
+    "generativelanguage.googleapis.com" \
+    "oauth2.googleapis.com" \
+    "accounts.google.com" \
     "registry.npmjs.org" \
-    "api.anthropic.com" \
-    "sentry.io" \
-    "statsig.anthropic.com" \
-    "statsig.com" \
+    "pypi.org" \
+    "files.pythonhosted.org" \
     "marketplace.visualstudio.com" \
     "vscode.blob.core.windows.net" \
     "update.code.visualstudio.com"; do

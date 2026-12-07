@@ -1,0 +1,11 @@
+{
+  "name": "ai-dev-harness",
+  "displayName": "AI Dev Harness",
+  "version": "1.0.0",
+  "description": "要件定義・設計・実装・4観点並列コードレビュー・V字モデルテスト（仕様書作成〜自動生成・実行・差し戻しループ）を一貫して進めるための Antigravity ワークスペースプラグイン。",
+  "suggestedPrompts": [
+    "プロジェクトを初期化して（initial-project）",
+    "新機能を追加して（feature）",
+    "変更したコードを4観点で並列レビューして（code-review-loop）"
+  ]
+}

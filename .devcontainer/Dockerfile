@@ -3,9 +3,7 @@ FROM node:20
 ARG TZ
 ENV TZ="$TZ"
 
-ARG CLAUDE_CODE_VERSION=latest
-
-# Install basic development tools and iptables/ipset
+# Install basic development tools, Python, and iptables/ipset
 RUN apt-get update && apt-get install -y --no-install-recommends \
   less \
   git \
@@ -25,7 +23,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
   jq \
   nano \
   vim \
+  python3 \
+  python3-pip \
+  python3-venv \
+  python-is-python3 \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# Install ruff for the PostToolUse Python lint hook
+RUN pip3 install --no-cache-dir --break-system-packages ruff
 
 # Ensure default node user has access to /usr/local/share
 RUN mkdir -p /usr/local/share/npm-global && \
@@ -42,9 +47,9 @@ RUN SNIPPET="export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhisto
 # Set `DEVCONTAINER` environment variable to help with orientation
 ENV DEVCONTAINER=true
 
-# Create workspace and config directories and set permissions
-RUN mkdir -p /workspace /home/node/.claude && \
-  chown -R node:node /workspace /home/node/.claude
+# Create workspace and Antigravity config directories and set permissions
+RUN mkdir -p /workspace /home/node/.gemini && \
+  chown -R node:node /workspace /home/node/.gemini
 
 WORKDIR /workspace
 
@@ -77,10 +82,6 @@ RUN sh -c "$(wget -O- https://github.com/deluan/zsh-in-docker/releases/download/
   -a "source /usr/share/doc/fzf/examples/completion.zsh" \
   -a "export PROMPT_COMMAND='history -a' && export HISTFILE=/commandhistory/.bash_history" \
   -x
-
-# Install Claude
-RUN npm install -g @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}
-
 
 # Copy and set up firewall script
 COPY init-firewall.sh /usr/local/bin/

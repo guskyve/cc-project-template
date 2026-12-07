@@ -1,0 +1,16 @@
+{
+  "ruff-check": {
+    "PostToolUse": [
+      {
+        "matcher": "edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python ./hooks/ruff_check.py || python3 ./hooks/ruff_check.py",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
