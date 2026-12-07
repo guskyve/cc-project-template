@@ -66,6 +66,8 @@ done < <(echo "$gh_ranges" | jq -r '(.web + .api + .git)[]' | aggregate -q)
 # Resolve and add other allowed domains (Google / Antigravity / npm / PyPI / VS Code)
 for domain in \
     "antigravity.google" \
+    "antigravity-cli-auto-updater-974169037036.us-central1.run.app" \
+    "storage.googleapis.com" \
     "generativelanguage.googleapis.com" \
     "oauth2.googleapis.com" \
     "accounts.google.com" \
